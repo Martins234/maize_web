@@ -607,7 +607,7 @@ def get_prediction(probabilities, class_names, threshold):
 
 def display_classification_status(predicted_class):
     if predicted_class == "Healthy":
-        st.success("Predicted classification: NO TUMOUR")
+        st.success("Predicted classification: Healthy")
     elif predicted_class == "Cercospora_Leaf_Spot":
         st.error("Predicted classification: Cercospora_Leaf_Spot")
     elif predicted_class == "Common_Rust":
@@ -782,7 +782,7 @@ def process_one_image(
         "Confidence (%)": round(confidence * 100, 2),
         "Cercospora_Leaf_Spot (%)": round(float(probabilities[0] * 100),2),
         "Common_Rust (%)": round(float(probabilities[1] * 100),2),
-        "No Tumour (%)": round(float(probabilities[2] * 100),2),
+        "Healthy (%)": round(float(probabilities[2] * 100),2),
         "Northern_Leaf_Blight (%)": round(float(probabilities[3] * 100),2),
         "Confidence assessment": prediction["status"]
     }
@@ -799,7 +799,7 @@ st.write(
     """
     Upload maize leaf images for AI-assisted classification
     into four categories: Cercospora_Leaf_Spot, Common_Rust,
-    No Tumour and Northern_Leaf_Blight.
+    Healthy and Northern_Leaf_Blight.
     """
 )
 
@@ -836,7 +836,7 @@ with st.sidebar:
         """
         - 🟣 Cercospora_Leaf_Spot
         - 🔵 Common_Rust
-        - 🟢 No Tumour
+        - 🟢 Healthy
         - 🟠 Northern_Leaf_Blight
         """
     )
